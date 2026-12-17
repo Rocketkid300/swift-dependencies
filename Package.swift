@@ -36,7 +36,7 @@ let package = Package(
   ],
   dependencies: [
     .package(url: "https://github.com/pointfreeco/combine-schedulers", from: "1.0.2"),
-    .package(url: "https://github.com/Rocketkid300/swift-clocks", revision: "af7d3cf19dffc2bbba7584b0045760508e7825dd"),
+    .package(url: "https://github.com/Rocketkid300/swift-clocks", revision: "b690cb0a0429f4fd2bff762f5b609f30f7c42ba6"),
     .package(url: "https://github.com/pointfreeco/swift-concurrency-extras", from: "1.0.0"),
     .package(url: "https://github.com/pointfreeco/swift-issue-reporting", from: "2.1.0"),
     .package(url: "https://github.com/swiftlang/swift-syntax", "509.0.0"..<"605.0.0"),
