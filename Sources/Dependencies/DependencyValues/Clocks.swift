@@ -81,4 +81,24 @@
       }
     }
   #endif
+
+  extension DependencyValues {
+    /// The current clock that features should use when a `ContinuousClock` would be appropriate
+    /// on platforms earlier than iOS 16.
+    ///
+    /// Unlike ``continuousClock``, this property is not gated by OS availability, so it can be
+    /// used on iOS 15. By default, a live `CompatContinuousClock` is supplied. When used in a
+    /// testing context, an `UnimplementedClock` is provided, which generates an XCTest failure
+    /// when used, unless explicitly overridden.
+    public var compatContinuousClock: any CompatClock<CompatDuration> {
+      get { self[CompatContinuousClockKey.self] }
+      set { self[CompatContinuousClockKey.self] = newValue }
+    }
+
+    private enum CompatContinuousClockKey: DependencyKey {
+      static let liveValue: any CompatClock<CompatDuration> = CompatContinuousClock()
+      static let testValue: any CompatClock<CompatDuration> =
+        UnimplementedClock(CompatContinuousClock())
+    }
+  }
 #endif
